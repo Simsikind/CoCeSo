@@ -25,7 +25,7 @@
  */
 define(["jquery", "knockout", "../models/container", "../models/slimunit", "data/load", "data/save",
   "data/store/hierarchy", "utils/conf", "utils/errorhandling",
-  "knockout-sortable", "ko/bindings/select"],
+  "knockout-sortable", "ko/bindings/select", "utils/touch-drag"],
   function($, ko, Container, SlimUnit, load, ajaxSave, store, conf, initErrorHandling) {
     "use strict";
 

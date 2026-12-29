@@ -23,6 +23,9 @@
 define(["jquery", "knockout", "utils/conf", "utils/i18n", "jquery-ui/widgets/dialog"], function($, ko, conf, _) {
   "use strict";
 
+  // Background tabs are only allowed to run timers once per minute
+  var TAB_INTERVAL = 30000, TAB_TIMEOUT = 150000;
+
   //Modify behaviour of JQueryUI Dialog widget
   var oldTitlebar = $.ui.dialog.prototype._createTitlebar;
   var oldDestroy = $.ui.dialog.prototype.destroy;
@@ -99,14 +102,18 @@ define(["jquery", "knockout", "utils/conf", "utils/i18n", "jquery-ui/widgets/dia
 
       // Find tab id
       var tabs = $.fn.getLocalStorage("tabs", []);
-      while (tabs[this.tabId]) {
+      while (tabs[this.tabId] && Date.now() - tabs[this.tabId] < TAB_TIMEOUT) {
         this.tabId++;
       }
-      tabs[this.tabId] = true;
-      localStorage.setItem("tabs", JSON.stringify(tabs));
+      this._keepTab();
+
+      // Mobile browsers might stop a tab without any event, so tabs are only seen as active while they are updated
+      this.tabInterval = window.setInterval(function() {
+        self._keepTab.call(self);
+      }, TAB_INTERVAL);
 
       // Set tab to inactive on close
-      $(window).on("beforeunload", function() {
+      $(window).on("beforeunload pagehide", function() {
         self._removeTab.call(self);
       });
 
@@ -351,12 +358,18 @@ define(["jquery", "knockout", "utils/conf", "utils/i18n", "jquery-ui/widgets/dia
     _updateStore: function() {
       localStorage.setItem("stored-" + this.tabId, JSON.stringify(this.stored));
     },
+    _keepTab: function() {
+      var tabs = $.fn.getLocalStorage("tabs", []);
+      tabs[this.tabId] = Date.now();
+      localStorage.setItem("tabs", JSON.stringify(tabs));
+    },
     _removeTab: function() {
       var tabs = $.fn.getLocalStorage("tabs", []);
       delete tabs[this.tabId];
       localStorage.setItem("tabs", JSON.stringify(tabs));
     },
     _destroy: function() {
+      window.clearInterval(this.tabInterval);
       this._removeTab();
 
       $.each(this.windows, function(index, element) {

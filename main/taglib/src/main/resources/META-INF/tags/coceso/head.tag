@@ -2,6 +2,7 @@
 <%@attribute name="maintitle" required="false" type="String" %>
 <%@attribute name="title" required="false" type="String"%>
 <%@attribute name="entry" required="false" type="String"%>
+<%@attribute name="viewport" required="false" type="String"%>
 <%@taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c"%>
 <%@taglib uri="http://www.springframework.org/tags" prefix="spring"%>
 <%@tag trimDirectiveWhitespaces="true"%>
@@ -27,7 +28,7 @@
   <c:if test="${not empty title}"> - <spring:message code="${title}"/></c:if>
   </title>
   <meta charset="utf-8"/>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="viewport" content="${empty viewport ? 'width=device-width, initial-scale=1.0' : viewport}"/>
   <link rel="icon" href="<c:url value="/static/favicon.ico"/>" type="image/x-icon"/>
 <c:choose>
   <c:when test="${empty suffix}">

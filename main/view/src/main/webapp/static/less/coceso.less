@@ -517,6 +517,9 @@ body.main {
 .unit_state {
   display: block;
   white-space: nowrap;
+  // Only allow vertical scrolling here, horizontal swipes must not navigate back in the browser
+  touch-action: pan-y;
+  -webkit-touch-callout: none;
 
   & > span {
     padding: 5px;
@@ -631,6 +634,31 @@ body.main {
 
 .unit_container_edit {
   padding-top: 20px;
+
+  .panel-heading {
+    touch-action: pan-y;
+  }
+}
+
+/**
+ * Drag and drop with touch or pen
+ */
+
+.touch-drag-active {
+  opacity: 0.6;
+  .user-select(none);
+}
+
+// Larger area for resizing windows with a finger
+@media (pointer: coarse) {
+  .ui-dialog > .ui-resizable-se::after {
+    content: "";
+    position: absolute;
+    top: -16px;
+    left: -16px;
+    right: -5px;
+    bottom: -5px;
+  }
 }
 
 .container-placeholder {

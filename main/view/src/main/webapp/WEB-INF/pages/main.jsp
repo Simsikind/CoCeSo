@@ -33,7 +33,7 @@
         plugins: ${cocesoConfig.jsPlugins}
       };
     </script>
-    <t:head entry="main"/>
+    <t:head entry="main" viewport="width=device-width, initial-scale=0.75"/>
   </head>
   <body class="main">
     <header>
